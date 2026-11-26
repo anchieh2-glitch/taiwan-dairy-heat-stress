@@ -1,0 +1,1460 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>2026 臺灣夏季乳牛熱緊迫與生乳供應風險互動試算器 | Taiwan Dairy Heat-Stress Outlook</title>
+<style>
+  :root {
+    --bg: #F5F7F5;
+    --card: #FFFFFF;
+    --ink: #17231D;
+    --muted: #5A6B62;
+    --border: #E0E7E2;
+    --accent: #228833;
+    --fuxing: #4477AA;
+    --lunbei: #66CCEE;
+    --liuying: #228833;
+    --wandan: #CC6677;
+    --warn: #CC6677;
+    --gold: #DDAA33;
+    --radius: 16px;
+    --shadow: 0 6px 22px rgba(23, 35, 29, 0.06);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Microsoft JhengHei", "PingFang TC", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.5;
+  }
+  /* Header */
+  .topbar {
+    background: linear-gradient(135deg, #163024 0%, #244C3B 55%, #2A5B6B 100%);
+    color: #fff;
+    padding: 20px 28px 18px;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.12);
+  }
+  .topbar-inner {
+    max-width: 1360px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+  .brand h1 {
+    margin: 0;
+    font-size: 1.48rem;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+  }
+  .brand p {
+    margin: 4px 0 0;
+    font-size: 0.88rem;
+    opacity: 0.88;
+  }
+  .top-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .lang-btn {
+    background: rgba(255,255,255,0.16);
+    border: 1px solid rgba(255,255,255,0.35);
+    color: #fff;
+    padding: 7px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 0.86rem;
+    transition: all 0.2s;
+  }
+  .lang-btn:hover { background: rgba(255,255,255,0.28); }
+
+  /* Role Tabs */
+  .tab-bar-wrap {
+    max-width: 1360px;
+    margin: 18px auto 0;
+    padding: 0 20px;
+  }
+  .tab-bar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .role-tab {
+    background: var(--card);
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+    padding: 15px 20px;
+    cursor: pointer;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    transition: all 0.22s;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+  }
+  .role-tab:hover { border-color: #9BB8A7; transform: translateY(-1px); }
+  .role-tab.active {
+    border-color: #244C3B;
+    background: linear-gradient(135deg, #FFFFFF 0%, #F0F7F3 100%);
+    box-shadow: 0 6px 18px rgba(36,76,59,0.12);
+  }
+  .role-icon {
+    font-size: 2rem;
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #EAF2EE;
+    flex-shrink: 0;
+  }
+  .role-tab.active .role-icon { background: #244C3B; color: #fff; }
+  .role-title { font-size: 1.08rem; font-weight: 800; color: var(--ink); }
+  .role-sub { font-size: 0.84rem; color: var(--muted); margin-top: 2px; }
+
+  /* Main Container */
+  .container {
+    max-width: 1360px;
+    margin: 18px auto 40px;
+    padding: 0 20px;
+  }
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  .grid-main {
+    display: grid;
+    grid-template-columns: 370px 1fr;
+    gap: 20px;
+    align-items: start;
+  }
+  @media (max-width: 1020px) {
+    .grid-main { grid-template-columns: 1fr; }
+    .tab-bar { grid-template-columns: 1fr; }
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    box-shadow: var(--shadow);
+  }
+  .card + .card { margin-top: 16px; }
+  .card-title {
+    font-size: 1.02rem;
+    font-weight: 800;
+    margin: 0 0 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .badge {
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: #E8F2EC;
+    color: #1D5C36;
+  }
+
+  /* Taiwan SVG Map */
+  .map-wrap {
+    position: relative;
+    background: linear-gradient(180deg, #EBF5FA 0%, #F3F8FB 100%);
+    border-radius: 14px;
+    border: 1px solid #D7E7F0;
+    padding: 8px;
+    text-align: center;
+  }
+  .map-svg {
+    width: 100%;
+    max-width: 340px;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+  }
+  .county-shape {
+    transition: opacity 0.2s, stroke-width 0.2s, filter 0.2s;
+    cursor: pointer;
+  }
+  .county-shape:hover { opacity: 1 !important; filter: brightness(1.06); }
+  .pin-group { cursor: pointer; }
+  .pin-group:hover .pin-dot { r: 8.5; }
+  .map-hint {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin: 6px 0 0;
+  }
+
+  /* Preset pills & scenario switcher */
+  .preset-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 14px;
+  }
+  .pill-btn {
+    background: #F1F5F2;
+    border: 1px solid #D5E0D9;
+    color: #264234;
+    padding: 6px 11px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.18s;
+  }
+  .pill-btn:hover { background: #E1ECE5; }
+  .pill-btn.active {
+    background: #244C3B;
+    border-color: #244C3B;
+    color: #fff;
+  }
+
+  /* Contract Input Table */
+  .contract-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+  }
+  .contract-table th {
+    text-align: left;
+    font-size: 0.78rem;
+    color: var(--muted);
+    font-weight: 700;
+    padding: 7px 6px;
+    border-bottom: 2px solid var(--border);
+  }
+  .contract-table td {
+    padding: 9px 6px;
+    border-bottom: 1px solid #EEF2EF;
+    vertical-align: middle;
+  }
+  .region-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-weight: 800;
+  }
+  .color-dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    display: inline-block;
+    flex-shrink: 0;
+  }
+  .num-input {
+    width: 72px;
+    padding: 5px 7px;
+    border: 1.5px solid #CFD9D3;
+    border-radius: 8px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    text-align: right;
+    color: var(--ink);
+    background: #FCFDFC;
+  }
+  .num-input:focus { outline: none; border-color: #244C3B; background: #fff; }
+  .num-input.wide { width: 90px; }
+  .chk-box { width: 17px; height: 17px; accent-color: #244C3B; cursor: pointer; }
+
+  /* KPI Grid */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  @media (max-width: 760px) {
+    .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  .kpi {
+    background: #FAFBF9;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 13px 14px;
+    position: relative;
+    overflow: hidden;
+  }
+  .kpi::before {
+    content: "";
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 4px;
+    background: var(--kpi-color, #244C3B);
+  }
+  .kpi-label { font-size: 0.78rem; color: var(--muted); font-weight: 700; }
+  .kpi-val { font-size: 1.48rem; font-weight: 900; margin: 4px 0 2px; color: var(--ink); }
+  .kpi-sub { font-size: 0.76rem; color: var(--muted); }
+
+  /* Visual Story Row (Milk Bottle + Charts) */
+  .visual-grid {
+    display: grid;
+    grid-template-columns: 270px 1fr;
+    gap: 16px;
+    align-items: stretch;
+  }
+  @media (max-width: 820px) {
+    .visual-grid { grid-template-columns: 1fr; }
+  }
+  .bottle-card {
+    background: linear-gradient(180deg, #FDFEFF 0%, #F4F8F6 100%);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+  .bottle-pct-big {
+    font-size: 1.75rem;
+    font-weight: 900;
+    color: #C4455A;
+    margin: 4px 0 2px;
+  }
+  .bottle-caption { font-size: 0.8rem; color: var(--muted); }
+
+  /* Simple CSS Bar Charts */
+  .bar-chart-box {
+    background: #FAFBF9;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px 16px;
+  }
+  .mini-title {
+    font-size: 0.88rem;
+    font-weight: 800;
+    margin: 0 0 10px;
+    color: var(--ink);
+  }
+  .month-bars {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    align-items: end;
+    height: 155px;
+    padding-top: 22px;
+  }
+  .m-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 100%;
+    justify-content: flex-end;
+  }
+  .m-bar-val {
+    font-size: 0.76rem;
+    font-weight: 800;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+  .m-bar {
+    width: 68%;
+    max-width: 58px;
+    border-radius: 8px 8px 2px 2px;
+    background: linear-gradient(180deg, #CC6677 0%, #E395A1 100%);
+    transition: height 0.35s ease;
+    min-height: 6px;
+  }
+  .m-bar.peak { background: linear-gradient(180deg, #B5384B 0%, #CC6677 100%); }
+  .m-lbl {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--muted);
+    margin-top: 6px;
+  }
+
+  /* Horizontal region / tier bars */
+  .hbar-row {
+    margin-bottom: 10px;
+  }
+  .hbar-head {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.82rem;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .hbar-track {
+    height: 14px;
+    background: #E9EFEA;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .hbar-fill {
+    height: 100%;
+    border-radius: 999px;
+    transition: width 0.35s ease;
+  }
+
+  /* Farmer Tier Cards */
+  .tier-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  @media (max-width: 640px) { .tier-grid { grid-template-columns: 1fr; } }
+  .tier-option {
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 12px;
+    cursor: pointer;
+    background: #fff;
+    transition: all 0.18s;
+  }
+  .tier-option:hover { border-color: #9BB8A7; }
+  .tier-option.selected-cur { border-color: #CC6677; background: #FFF7F8; }
+  .tier-option.selected-tgt { border-color: #228833; background: #F3FBF4; }
+  .tier-name { font-size: 0.86rem; font-weight: 800; }
+  .tier-desc { font-size: 0.76rem; color: var(--muted); margin-top: 2px; }
+  .tier-mult {
+    display: inline-block;
+    margin-top: 5px;
+    font-size: 0.72rem;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 999px;
+  }
+
+  .slider-group {
+    margin: 10px 0 14px;
+  }
+  .slider-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.86rem;
+    font-weight: 700;
+    margin-bottom: 5px;
+  }
+  input[type="range"] {
+    width: 100%;
+    accent-color: #244C3B;
+    cursor: pointer;
+  }
+
+  /* Dual Milk Bottles for Farmer Comparison */
+  .dual-bottles {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 10px;
+    align-items: center;
+    background: linear-gradient(135deg, #FFF9FA 0%, #F4FBF5 100%);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px;
+    text-align: center;
+  }
+  .arrow-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-weight: 900;
+    color: #228833;
+    font-size: 0.88rem;
+  }
+  .arrow-big { font-size: 1.7rem; line-height: 1; }
+
+  /* Visual 10-bottle cow icon strip */
+  .bottle-strip {
+    display: flex;
+    justify-content: center;
+    gap: 4px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+  }
+  .mini-drop-icon {
+    font-size: 1.05rem;
+    transition: opacity 0.2s, transform 0.2s;
+  }
+  .mini-drop-icon.lost { opacity: 0.28; filter: grayscale(100%); }
+
+  .callout-banner {
+    margin-top: 14px;
+    background: #EDF6F0;
+    border: 1px solid #B7DEC4;
+    border-left: 5px solid #228833;
+    border-radius: 10px;
+    padding: 11px 14px;
+    font-size: 0.85rem;
+    color: #1A3C26;
+  }
+  .callout-banner.warn {
+    background: #FFF4F5;
+    border-color: #F0C2CA;
+    border-left-color: #CC6677;
+    color: #5C1D28;
+  }
+  .footer-note {
+    max-width: 1360px;
+    margin: 0 auto 30px;
+    padding: 0 20px;
+    font-size: 0.78rem;
+    color: var(--muted);
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP HEADER -->
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <h1 data-i18n="appTitle">2026 臺灣夏季乳牛熱緊迫與生乳供應風險互動試算器</h1>
+      <p data-i18n="appSubtitle">將 2 km TCCIP TReADv2 × Copernicus C3S ECMWF 季節預報轉譯為乳品備貨缺口與牧場降溫投資效益</p>
+    </div>
+    <div class="top-controls">
+      <button class="lang-btn" id="langToggle" onclick="toggleLang()">🌐 Switch to English</button>
+    </div>
+  </div>
+</div>
+
+<!-- ROLE TABS -->
+<div class="tab-bar-wrap">
+  <div class="tab-bar">
+    <button class="role-tab active" id="tabCompany" onclick="switchMode('company')">
+      <div class="role-icon">🥛</div>
+      <div>
+        <div class="role-title" data-i18n="tabCompTitle">乳品公司／進口商｜夏季生乳缺口試算器（Fig. 3B）</div>
+        <div class="role-sub" data-i18n="tabCompSub">輸入各地區簽約農場數與泌乳牛頭數，即時估算夏季減產公噸數、減少百分比與建議冷凍乳進口緩衝量</div>
+      </div>
+    </button>
+    <button class="role-tab" id="tabFarmer" onclick="switchMode('farmer')">
+      <div class="role-icon">🐄</div>
+      <div>
+        <div class="role-title" data-i18n="tabFarmTitle">酪農牧場｜降溫設備投資與減損試算器（Fig. 4）</div>
+        <div class="role-sub" data-i18n="tabFarmSub">點選牧場所在地與飼養頭數，比較升級不同牛舍降溫設施可救回多少牛奶百分比、營收與投資回本年數</div>
+      </div>
+    </button>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- ==================== MODE 1: DAIRY COMPANY ==================== -->
+  <div class="panel active" id="panelCompany">
+    <div class="grid-main">
+      <!-- LEFT: Interactive Taiwan Map -->
+      <div>
+        <div class="card">
+          <div class="card-title">
+            <span data-i18n="mapCompTitle">臺灣四大酪農區熱緊迫地圖</span>
+            <span class="badge" data-i18n="mapClickBadge">點擊切換納入</span>
+          </div>
+          <div class="map-wrap">
+            <svg class="map-svg" id="mapCompany" viewBox="0 0 348 455" xmlns="http://www.w3.org/2000/svg"></svg>
+            <div class="map-hint" data-i18n="mapCompHint">泡泡大小＝您的簽約乳牛規模｜標籤顯示該區 2026 夏季預估牛乳減少百分比</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: Inputs & Live Dashboard -->
+      <div>
+        <!-- Inputs Card -->
+        <div class="card">
+          <div class="card-title">
+            <span data-i18n="compInputTitle">1. 設定您的夏季契作牧場與情境</span>
+            <div class="preset-row" style="margin:0;">
+              <button class="pill-btn" onclick="applyCompanyPreset('big')" data-i18n="presetBig">大型乳品廠 (20場)</button>
+              <button class="pill-btn" onclick="applyCompanyPreset('mid')" data-i18n="presetMid">中南鮮乳品牌 (10場)</button>
+              <button class="pill-btn" onclick="applyCompanyPreset('all')" data-i18n="presetAll">四縣市全區 (Fig. 3B)</button>
+            </div>
+          </div>
+
+          <div class="preset-row" style="align-items:center;">
+            <span style="font-size:0.82rem;font-weight:800;color:var(--muted);" data-i18n="scenLabel">2026 氣候風險情境：</span>
+            <button class="pill-btn" id="scenP10" onclick="setScenario('p10')" data-i18n="scenP10">P10 較溫和</button>
+            <button class="pill-btn active" id="scenMean" onclick="setScenario('mean')" data-i18n="scenMean">預估均值 (Mean)</button>
+            <button class="pill-btn" id="scenP90" onclick="setScenario('p90')" data-i18n="scenP90">P90 嚴峻酷熱</button>
+          </div>
+
+          <div style="overflow-x:auto;">
+            <table class="contract-table">
+              <thead>
+                <tr>
+                  <th style="width:32px;" data-i18n="thUse">納入</th>
+                  <th data-i18n="thRegion">酪農產區</th>
+                  <th data-i18n="thFarms">簽約農場數</th>
+                  <th data-i18n="thCowsPerFarm">每場平均牛數</th>
+                  <th data-i18n="thTotalCows">該區總牛數</th>
+                  <th data-i18n="thDropPct">單牛夏季減產%</th>
+                </tr>
+              </thead>
+              <tbody id="companyInputBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Outputs Card -->
+        <div class="card">
+          <div class="card-title">
+            <span data-i18n="compOutTitle">2. 2026 夏季（6–9 月）生乳供應缺口試算結果</span>
+            <span class="badge" id="compSummaryBadge">4,000 cows</span>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi" style="--kpi-color:#CC6677;">
+              <div class="kpi-label" data-i18n="kpiShortfall">2026 夏季總減產缺口</div>
+              <div class="kpi-val" id="cKpiTonnes">—</div>
+              <div class="kpi-sub" id="cKpiRange">—</div>
+            </div>
+            <div class="kpi" style="--kpi-color:#DDAA33;">
+              <div class="kpi-label" data-i18n="kpiDropPct">夏季生乳減少比例</div>
+              <div class="kpi-val" id="cKpiPct">—</div>
+              <div class="kpi-sub" id="cKpiPerCow">—</div>
+            </div>
+            <div class="kpi" style="--kpi-color:#4477AA;">
+              <div class="kpi-label" data-i18n="kpiExcess">較常態夏季「額外缺口」</div>
+              <div class="kpi-val" id="cKpiExcess">—</div>
+              <div class="kpi-sub" data-i18n="kpiExcessSub">建議春季提前加碼冷凍乳緩衝</div>
+            </div>
+            <div class="kpi" style="--kpi-color:#228833;">
+              <div class="kpi-label" data-i18n="kpiEcon">生乳經濟風險價值</div>
+              <div class="kpi-val" id="cKpiEcon">—</div>
+              <div class="kpi-sub" data-i18n="kpiPriceSub">依夏期參考乳價 NT$ 29.28/kg</div>
+            </div>
+          </div>
+
+          <div class="visual-grid">
+            <!-- Milk Bottle Visual -->
+            <div class="bottle-card">
+              <div class="mini-title" data-i18n="bottleCompTitle">每 100 瓶預期夏季鮮乳</div>
+              <svg id="compBottleSvg" width="118" height="168" viewBox="0 0 120 170"></svg>
+              <div class="bottle-pct-big" id="cBottlePct">-12.6%</div>
+              <div class="bottle-caption" id="cBottleText">—</div>
+              <div class="bottle-strip" id="cBottleStrip"></div>
+            </div>
+
+            <!-- Right Charts: Monthly Peak + Regional Share -->
+            <div style="display:flex;flex-direction:column;gap:12px;">
+              <div class="bar-chart-box">
+                <div class="mini-title" data-i18n="monthlyChartTitle">逐月生乳缺口分布（公噸）— 掌握 7–8 月備貨高峰</div>
+                <div class="month-bars" id="compMonthBars"></div>
+              </div>
+              <div class="bar-chart-box">
+                <div class="mini-title" data-i18n="regShareTitle">各契作產區缺口貢獻占比</div>
+                <div id="compRegionBars"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="callout-banner warn" id="compActionTip"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODE 2: DAIRY FARMER ==================== -->
+  <div class="panel" id="panelFarmer">
+    <div class="grid-main">
+      <!-- LEFT: Interactive Taiwan Map (Single Farm Select) -->
+      <div>
+        <div class="card">
+          <div class="card-title">
+            <span data-i18n="mapFarmTitle">選擇您的牧場所在酪農區</span>
+            <span class="badge" id="farmSelectedBadge">臺南柳營</span>
+          </div>
+          <div class="map-wrap">
+            <svg class="map-svg" id="mapFarmer" viewBox="0 0 348 455" xmlns="http://www.w3.org/2000/svg"></svg>
+            <div class="map-hint" data-i18n="mapFarmHint">點擊地圖上任一酪農專區，立即套用當地 2 km 2026 夏季熱負荷預估</div>
+          </div>
+          <div class="callout-banner" id="farmLocalClimateBox" style="margin-top:12px;"></div>
+        </div>
+      </div>
+
+      <!-- RIGHT: Farmer Inputs & ROI Results -->
+      <div>
+        <div class="card">
+          <div class="card-title">
+            <span data-i18n="farmInputTitle">1. 設定您的牧場規模、現況與升級降溫設備</span>
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-head">
+              <span data-i18n="herdLabel">場內泌乳牛頭數（頭）</span>
+              <div>
+                <input type="number" class="num-input wide" id="farmCowsNum" min="10" max="2000" step="10" value="150" oninput="syncFarmCows(this.value)" />
+              </div>
+            </div>
+            <input type="range" id="farmCowsRange" min="20" max="800" step="10" value="150" oninput="syncFarmCows(this.value)" />
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+            <div>
+              <div class="mini-title" style="color:#9B2C3E;" data-i18n="curTierTitle">① 目前牛舍與降溫現況</div>
+              <div id="curTierList"></div>
+            </div>
+            <div>
+              <div class="mini-title" style="color:#1B6B29;" data-i18n="tgtTierTitle">② 規劃升級目標設備</div>
+              <div id="tgtTierList"></div>
+            </div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:8px;padding-top:10px;border-top:1px solid var(--border);">
+            <div class="slider-group" style="margin:0;">
+              <div class="slider-head">
+                <span data-i18n="capexLabel">預估每頭升級投資成本（NT$/頭）</span>
+                <input type="number" class="num-input wide" id="farmCapexPerCow" min="0" max="300000" step="1000" value="15000" oninput="updateFarmer()" />
+              </div>
+              <div style="font-size:0.74rem;color:var(--muted);" data-i18n="capexHint">切換目標設備會帶入參考估值，您可直接修改成實際廠商報價</div>
+            </div>
+            <div class="slider-group" style="margin:0;">
+              <div class="slider-head">
+                <span data-i18n="subsidyLabel">政府／農業部設備補助比例</span>
+                <span id="subsidyPctLabel" style="color:#228833;">30%</span>
+              </div>
+              <input type="range" id="farmSubsidy" min="0" max="50" step="5" value="30" oninput="updateFarmer()" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Farmer Outputs Card -->
+        <div class="card">
+          <div class="card-title">
+            <span data-i18n="farmOutTitle">2. 降溫設備升級減損與投資效益試算</span>
+            <span class="badge" id="farmRoiBadge">—</span>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi" style="--kpi-color:#228833;">
+              <div class="kpi-label" data-i18n="fkpiMilkSaved">每夏可救回生乳量</div>
+              <div class="kpi-val" id="fKpiMilkSaved">—</div>
+              <div class="kpi-sub" id="fKpiMilkSavedCow">—</div>
+            </div>
+            <div class="kpi" style="--kpi-color:#4477AA;">
+              <div class="kpi-label" data-i18n="fkpiRevSaved">每夏可減少營收損失</div>
+              <div class="kpi-val" id="fKpiRevSaved">—</div>
+              <div class="kpi-sub" id="fKpiRevSavedCow">—</div>
+            </div>
+            <div class="kpi" style="--kpi-color:#DDAA33;">
+              <div class="kpi-label" data-i18n="fkpiNetCapex">補助後自籌總投資</div>
+              <div class="kpi-val" id="fKpiNetCapex">—</div>
+              <div class="kpi-sub" id="fKpiGrossCapex">—</div>
+            </div>
+            <div class="kpi" style="--kpi-color:#CC6677;">
+              <div class="kpi-label" data-i18n="fkpiPayback">預估回本年數 / 5年淨效益</div>
+              <div class="kpi-val" id="fKpiPayback">—</div>
+              <div class="kpi-sub" id="fKpiNet5y">—</div>
+            </div>
+          </div>
+
+          <!-- Dual Milk Bottles Before vs After -->
+          <div class="dual-bottles" style="margin-bottom:14px;">
+            <div>
+              <div style="font-size:0.84rem;font-weight:800;color:#9B2C3E;" data-i18n="beforeLbl">升級前（現況）</div>
+              <svg id="farmBottleBefore" width="102" height="142" viewBox="0 0 120 170"></svg>
+              <div style="font-size:1.35rem;font-weight:900;color:#CC6677;" id="fBeforePct">-12.8%</div>
+              <div style="font-size:0.78rem;color:var(--muted);" id="fBeforeSub">—</div>
+            </div>
+            <div class="arrow-box">
+              <div class="arrow-big">➜</div>
+              <div id="fSavedPctTag" style="background:#E6F6E9;padding:4px 10px;border-radius:999px;margin-top:4px;">+4.5%</div>
+              <div style="font-size:0.74rem;color:var(--muted);margin-top:4px;" data-i18n="savedArrowSub">夏季產乳回升</div>
+            </div>
+            <div>
+              <div style="font-size:0.84rem;font-weight:800;color:#1B6B29;" data-i18n="afterLbl">升級後（目標設備）</div>
+              <svg id="farmBottleAfter" width="102" height="142" viewBox="0 0 120 170"></svg>
+              <div style="font-size:1.35rem;font-weight:900;color:#228833;" id="fAfterPct">-8.3%</div>
+              <div style="font-size:0.78rem;color:var(--muted);" id="fAfterSub">—</div>
+            </div>
+          </div>
+
+          <!-- Live 4-Tier Bar Comparison (Fig. 4) -->
+          <div class="bar-chart-box">
+            <div class="mini-title" data-i18n="tierChartTitle">四種飼養與降溫設備情境比較（對應 Fig. 4，依您選定地區與頭數即時換算）</div>
+            <div id="farmerTierBars"></div>
+          </div>
+
+          <div class="callout-banner" id="farmerActionTip"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="footer-note" data-i18n="footerNote">
+  資料與模型基礎：TCCIP TReADv2（2 km 逐時，2015–2024）× Copernicus C3S ECMWF SEAS5.1（2026 年 4 月 1 日起報，51 成員）× 柯美如等（2026）在地化乳損模型（THIthr = 70, k = 0.0200, 夏期乳價 NT$ 29.28/kg）× 農業部 114 年產乳牛統計（UnitId=278）。牧場設備減損倍率為基於文獻之情境敏感度估算，不含繁殖率與乳品質改善之額外隱性收益。
+</div>
+
+<script>
+const APP_DATA = {"taiwan_path": "M 141.6,417.6 L 127.5,413.3 L 125.2,408.0 L 125.2,402.9 L 125.2,398.0 L 125.2,392.7 L 125.3,388.7 L 122.9,383.5 L 120.6,378.4 L 85.2,373.1 L 85.3,368.1 L 106.5,363.0 L 94.7,358.1 L 87.7,353.6 L 78.2,348.3 L 75.9,343.2 L 73.5,338.1 L 73.5,333.0 L 73.5,328.4 L 71.2,323.4 L 66.5,318.5 L 66.5,313.4 L 64.1,308.2 L 64.1,303.4 L 59.4,298.3 L 52.3,293.5 L 47.5,288.5 L 47.5,283.5 L 49.9,278.4 L 52.3,273.2 L 54.6,268.6 L 54.6,263.6 L 57.0,258.6 L 59.4,253.5 L 61.8,248.5 L 42.8,243.6 L 49.9,238.6 L 57.1,233.7 L 57.1,228.6 L 59.5,223.7 L 59.5,218.6 L 64.2,213.5 L 61.9,208.8 L 66.6,203.7 L 71.4,198.8 L 73.8,193.7 L 78.6,188.7 L 81.0,183.7 L 83.4,178.6 L 88.3,173.8 L 90.7,168.8 L 95.5,163.8 L 100.3,158.8 L 102.7,153.8 L 105.1,148.9 L 109.9,143.8 L 114.8,138.9 L 117.2,133.9 L 122.0,128.9 L 124.5,123.8 L 126.9,118.9 L 131.7,114.0 L 139.0,108.9 L 146.3,104.0 L 148.7,99.0 L 148.7,94.0 L 153.6,88.9 L 156.1,83.9 L 160.9,79.0 L 163.4,74.0 L 168.2,69.1 L 177.9,64.2 L 202.2,59.4 L 209.5,54.2 L 211.9,49.1 L 216.8,45.0 L 233.8,45.0 L 236.1,49.1 L 240.9,54.2 L 255.3,59.4 L 267.3,64.2 L 269.6,69.1 L 276.8,74.0 L 269.5,79.0 L 262.2,83.9 L 259.7,88.9 L 271.7,94.0 L 254.7,99.0 L 257.0,104.0 L 256.9,108.9 L 259.2,114.0 L 261.6,118.9 L 261.5,123.8 L 261.4,128.9 L 256.5,133.9 L 254.1,138.9 L 251.6,143.8 L 249.1,148.9 L 249.1,153.8 L 244.2,158.8 L 239.3,163.8 L 236.8,168.8 L 236.8,173.8 L 231.9,178.6 L 234.2,183.7 L 234.2,188.7 L 231.7,193.7 L 229.2,198.8 L 229.2,203.7 L 226.7,208.8 L 226.6,213.5 L 224.2,218.6 L 224.1,223.7 L 221.7,228.6 L 221.6,233.7 L 219.1,238.6 L 219.1,243.6 L 216.6,248.5 L 216.6,253.5 L 214.1,258.6 L 211.7,263.6 L 209.3,268.6 L 206.8,273.2 L 206.8,278.4 L 206.7,283.5 L 201.9,288.5 L 199.5,293.5 L 197.0,298.3 L 194.6,303.4 L 189.8,308.2 L 182.6,313.4 L 182.6,318.5 L 180.2,323.4 L 175.4,328.4 L 217.9,333.0 L 161.1,338.1 L 158.7,343.2 L 156.3,348.3 L 153.8,353.6 L 151.4,358.1 L 151.4,363.0 L 149.0,368.1 L 146.6,373.1 L 146.6,378.4 L 146.5,383.5 L 146.5,388.7 L 146.5,392.7 L 226.5,398.0 L 228.8,402.9 L 228.7,408.0 L 141.6,413.3 L 143.9,417.6 Z", "regions": {"fuxing": {"key": "fuxing", "color": "#4477AA", "zh": "彰化福興", "county_zh": "彰化縣", "en": "Fuxing (Central)", "county_en": "Changhua", "short_en": "Fuxing", "county_farms": 106, "county_cows": 14666, "avg_cows_farm": 138, "summer_pot_kg_cow": 3023.9, "base_loss_kg": 348.4, "proj_p10_kg": 332.8, "proj_mean_kg": 360.0, "proj_p90_kg": 385.1, "proj_daily_kg": 2.95, "h78_proj": 2081, "prob_higher_h78": 56, "prob_higher_loss": 63, "days_gt80": 109.4, "monthly_loss_kg": [87.6, 101.7, 99.6, 71.0], "monthly_shares": [0.2434, 0.2826, 0.2767, 0.1973], "skill_r_T": 0.85, "skill_r_Td": 0.38, "pin": [90.6, 181.2], "county_path": "M 97.7,206.7 L 71.4,202.9 L 71.4,199.8 L 73.8,196.7 L 76.2,192.6 L 78.6,189.5 L 81.0,186.4 L 83.4,183.3 L 83.4,180.2 L 85.9,176.1 L 90.7,173.0 L 90.7,170.0 L 93.1,166.0 L 102.7,166.0 L 102.7,170.0 L 105.0,173.0 L 114.6,176.1 L 114.6,180.2 L 119.3,183.3 L 116.9,186.4 L 116.9,189.5 L 116.9,192.6 L 114.5,196.7 L 114.5,199.8 L 116.8,202.9 L 121.6,206.7 Z", "lx": 195, "ly": 152}, "lunbei": {"key": "lunbei", "color": "#66CCEE", "zh": "雲林崙背", "county_zh": "雲林縣", "en": "Lunbei (Central)", "county_en": "Yunlin", "short_en": "Lunbei", "county_farms": 72, "county_cows": 6683, "avg_cows_farm": 93, "summer_pot_kg_cow": 3206.9, "base_loss_kg": 376.4, "proj_p10_kg": 369.0, "proj_mean_kg": 391.3, "proj_p90_kg": 412.6, "proj_daily_kg": 3.21, "h78_proj": 2001, "prob_higher_h78": 64, "prob_higher_loss": 72, "days_gt80": 115.1, "monthly_loss_kg": [97.0, 108.8, 106.4, 79.1], "monthly_shares": [0.2479, 0.278, 0.2719, 0.2021], "skill_r_T": 0.74, "skill_r_Td": 0.49, "pin": [83.4, 212.2], "county_path": "M 42.8,244.4 L 49.9,239.2 L 54.7,236.9 L 57.1,233.6 L 59.5,229.7 L 57.1,226.6 L 59.5,223.5 L 59.5,220.4 L 61.9,217.3 L 64.2,213.2 L 61.9,210.1 L 64.3,207.2 L 69.0,203.2 L 71.4,203.2 L 107.3,207.2 L 116.8,210.1 L 119.2,213.2 L 116.8,217.3 L 116.7,220.4 L 116.7,223.5 L 119.1,226.6 L 126.2,229.7 L 128.6,233.6 L 73.7,236.9 L 71.4,239.2 L 45.1,244.4 Z", "lx": 195, "ly": 212}, "liuying": {"key": "liuying", "color": "#228833", "zh": "臺南柳營", "county_zh": "臺南市", "en": "Liuying (South)", "county_en": "Tainan", "short_en": "Liuying", "county_farms": 94, "county_cows": 9697, "avg_cows_farm": 103, "summer_pot_kg_cow": 3179.3, "base_loss_kg": 391.8, "proj_p10_kg": 373.8, "proj_mean_kg": 407.1, "proj_p90_kg": 442.2, "proj_daily_kg": 3.34, "h78_proj": 2203, "prob_higher_h78": 49, "prob_higher_loss": 60, "days_gt80": 117.2, "monthly_loss_kg": [100.4, 112.5, 108.8, 85.4], "monthly_shares": [0.2466, 0.2763, 0.2673, 0.2098], "skill_r_T": 0.1, "skill_r_Td": 0.59, "pin": [78.4, 265.8], "county_path": "M 64.1,304.6 L 61.7,299.8 L 57.0,295.6 L 49.9,291.5 L 47.5,287.4 L 47.5,283.3 L 49.9,279.2 L 52.3,275.1 L 52.3,271.1 L 54.6,266.8 L 54.7,262.8 L 57.0,258.8 L 78.5,254.3 L 99.9,254.3 L 104.6,258.8 L 102.2,262.8 L 104.6,266.8 L 118.8,271.1 L 116.5,275.1 L 114.1,279.2 L 111.7,283.3 L 109.3,287.4 L 102.1,291.5 L 97.3,295.6 L 92.6,299.8 L 92.6,304.6 Z", "lx": 195, "ly": 272}, "wandan": {"key": "wandan", "color": "#CC6677", "zh": "屏東萬丹", "county_zh": "屏東縣", "en": "Wandan (South)", "county_en": "Pingtung", "short_en": "Wandan", "county_farms": 104, "county_cows": 9995, "avg_cows_farm": 96, "summer_pot_kg_cow": 2948.7, "base_loss_kg": 395.3, "proj_p10_kg": 377.4, "proj_mean_kg": 407.5, "proj_p90_kg": 437.7, "proj_daily_kg": 3.34, "h78_proj": 2275, "prob_higher_h78": 41, "prob_higher_loss": 54, "days_gt80": 118.8, "monthly_loss_kg": [100.0, 112.6, 108.3, 86.6], "monthly_shares": [0.2454, 0.2763, 0.2658, 0.2125], "skill_r_T": 0.4, "skill_r_Td": 0.38, "pin": [99.5, 342.1], "county_path": "M 127.5,413.7 L 125.2,406.2 L 125.2,398.0 L 125.2,389.5 L 120.6,381.9 L 85.2,373.4 L 85.3,365.2 L 94.7,357.2 L 92.4,349.1 L 94.8,340.4 L 94.8,331.8 L 97.2,323.4 L 97.2,315.8 L 147.0,315.8 L 147.0,323.4 L 144.6,331.8 L 132.7,340.4 L 130.2,349.1 L 132.5,357.2 L 134.9,365.2 L 134.8,373.4 L 146.5,381.9 L 146.5,389.5 L 146.4,398.0 L 146.4,406.2 L 143.9,413.7 Z", "lx": 195, "ly": 340}}, "milk_price": 29.28};
+
+const TIERS = [
+  {
+    id: 0, mult: 1.35, color: "#CC6677", defaultCapexPerCow: 0,
+    zhName: "1. 基礎開放牛舍", zhDesc: "僅遮陰／低度降溫（+35% 損失）",
+    enName: "1. Basic Open Barn", enDesc: "Shade only / minimal cooling (+35% loss)"
+  },
+  {
+    id: 1, mult: 1.00, color: "#DDAA33", defaultCapexPerCow: 6000,
+    zhName: "2. 現行臺灣商業場基準", zhDesc: "風扇＋間歇噴霧（柯美如等 2026 基準 0%）",
+    enName: "2. Taiwan Commercial Baseline", enDesc: "Fans + intermittent spray (Ke et al. 2026, 0%)"
+  },
+  {
+    id: 2, mult: 0.65, color: "#66CCEE", defaultCapexPerCow: 18000,
+    zhName: "3. 強化主動降溫＋營養調控", zhDesc: "大水滴淋浴＋強風扇＋待搾區降溫＋夜間TMR（-35%）",
+    enName: "3. Upgraded Cooling + Nutrition", enDesc: "Soakers + high-speed fans + night TMR (-35%)"
+  },
+  {
+    id: 3, mult: 0.35, color: "#228833", defaultCapexPerCow: 65000,
+    zhName: "4. 負壓水簾密閉牛舍＋IoT＋耐熱選育", zhDesc: "隧道式負壓水簾＋智慧環控＋耐熱基因（-65%）",
+    enName: "4. Tunnel Evaporative Closed Barn + IoT", enDesc: "Evaporative pad closed barn + IoT + genetics (-65%)"
+  }
+];
+
+const I18N = {
+  zh: {
+    langBtn: "🌐 Switch to English",
+    appTitle: "2026 臺灣夏季乳牛熱緊迫與生乳供應風險互動試算器",
+    appSubtitle: "將 2 km TCCIP TReADv2 × Copernicus C3S ECMWF 季節預報轉譯為乳品備貨缺口與牧場降溫投資效益",
+    tabCompTitle: "乳品公司／進口商｜夏季生乳缺口試算器（Fig. 3B）",
+    tabCompSub: "輸入各地區簽約農場數與泌乳牛頭數，即時估算夏季減產公噸數、減少百分比與建議冷凍乳進口緩衝量",
+    tabFarmTitle: "酪農牧場｜降溫設備投資與減損試算器（Fig. 4）",
+    tabFarmSub: "點選牧場所在地與飼養頭數，比較升級不同牛舍降溫設施可救回多少牛奶百分比、營收與投資回本年數",
+    mapCompTitle: "臺灣四大酪農區熱緊迫地圖",
+    mapClickBadge: "點擊地圖切換納入",
+    mapCompHint: "泡泡大小＝您的簽約乳牛規模｜右側標籤顯示該區 2026 夏季預估牛乳減少百分比",
+    compInputTitle: "1. 設定您的夏季契作牧場與氣候情境",
+    presetBig: "大型乳品廠範例 (20場)",
+    presetMid: "中南鮮乳品牌 (10場)",
+    presetAll: "四縣市全區總覽 (Fig. 3B)",
+    scenLabel: "2026 氣候風險情境：",
+    scenP10: "P10 較溫和",
+    scenMean: "預估均值 (Mean)",
+    scenP90: "P90 嚴峻酷熱",
+    thUse: "納入", thRegion: "酪農產區", thFarms: "簽約農場數", thCowsPerFarm: "每場平均牛數", thTotalCows: "該區總牛數", thDropPct: "夏季減產%",
+    compOutTitle: "2. 2026 夏季（6–9 月）生乳供應缺口試算結果",
+    kpiShortfall: "2026 夏季總減產缺口",
+    kpiDropPct: "夏季預期生乳減少比例",
+    kpiExcess: "較常態夏季「額外缺口」",
+    kpiExcessSub: "建議春季提前加碼冷凍乳緩衝",
+    kpiEcon: "生乳經濟風險價值",
+    kpiPriceSub: "依夏期參考乳價 NT$ 29.28/kg",
+    bottleCompTitle: "每 100 瓶預期夏季鮮乳",
+    monthlyChartTitle: "逐月生乳缺口分布（公噸）— 掌握 7–8 月備貨高峰",
+    regShareTitle: "各契作產區缺口貢獻占比",
+    mapFarmTitle: "點選您的牧場所在酪農區",
+    mapFarmHint: "點擊地圖上任一酪農專區，立即套用當地 2 km 2026 夏季熱負荷預估",
+    farmInputTitle: "1. 設定您的牧場規模、現況與升級降溫設備",
+    herdLabel: "場內泌乳牛頭數（頭）",
+    curTierTitle: "① 目前牛舍與降溫現況",
+    tgtTierTitle: "② 規劃升級目標設備",
+    capexLabel: "預估每頭升級投資成本（NT$/頭）",
+    capexHint: "切換目標設備會帶入參考估值，您可直接修改成實際廠商報價",
+    subsidyLabel: "政府／農業部設備補助比例",
+    farmOutTitle: "2. 降溫設備升級減損與投資效益試算",
+    fkpiMilkSaved: "每夏可救回生乳量",
+    fkpiRevSaved: "每夏可減少營收損失",
+    fkpiNetCapex: "補助後自籌總投資",
+    fkpiPayback: "預估回本年數 / 5年淨效益",
+    beforeLbl: "升級前（現況）",
+    afterLbl: "升級後（目標設備）",
+    savedArrowSub: "夏季產乳回升",
+    tierChartTitle: "四種飼養與降溫設備情境比較（對應 Fig. 4，依選定地區與頭數即時換算）",
+    footerNote: "資料與模型基礎：TCCIP TReADv2（2 km 逐時，2015–2024）× Copernicus C3S ECMWF SEAS5.1（2026 年 4 月 1 日起報，51 成員）× 柯美如等（2026）在地化乳損模型（THIthr = 70, k = 0.0200, 夏期乳價 NT$ 29.28/kg）× 農業部 114 年產乳牛統計（UnitId=278）。牧場設備減損倍率為基於文獻之情境敏感度估算，尚未計入繁殖受胎率與乳品質改善之額外隱性收益。",
+    months: ["6月", "7月", "8月", "9月"],
+  },
+  en: {
+    langBtn: "🌐 切換為繁體中文",
+    appTitle: "Taiwan Summer 2026 Dairy Heat-Stress & Milk Risk Simulator",
+    appSubtitle: "Translating 2 km TCCIP TReADv2 × Copernicus C3S ECMWF seasonal forecasts into milk shortfalls & cooling ROI",
+    tabCompTitle: "For Dairy Companies & Importers | Summer Shortfall Estimator (Fig. 3B)",
+    tabCompSub: "Enter contracted farms and cows by region to estimate summer milk shortfall, % drop, and frozen-milk buffer",
+    tabFarmTitle: "For Dairy Farmers | Cooling Upgrade & ROI Calculator (Fig. 4)",
+    tabFarmSub: "Pick your region and herd size to compare how barn cooling upgrades cut summer milk loss and pay back",
+    mapCompTitle: "Taiwan's Four Major Dairy Regions",
+    mapClickBadge: "Click region to toggle",
+    mapCompHint: "Bubble size = your contracted cows | Tags show projected 2026 summer milk drop (%)",
+    compInputTitle: "1. Configure Contracted Farms & Climate Scenario",
+    presetBig: "Major Dairy Co. (20 farms)",
+    presetMid: "Regional Brand (10 farms)",
+    presetAll: "All 4 Counties (Fig. 3B)",
+    scenLabel: "2026 Forecast Scenario:",
+    scenP10: "P10 Mild",
+    scenMean: "Expected (Mean)",
+    scenP90: "P90 Severe Heat",
+    thUse: "Use", thRegion: "Dairy Region", thFarms: "Farms", thCowsPerFarm: "Cows/Farm", thTotalCows: "Total Cows", thDropPct: "Summer Drop %",
+    compOutTitle: "2. Projected Summer 2026 (Jun–Sep) Milk Supply Shortfall",
+    kpiShortfall: "Projected Summer Shortfall",
+    kpiDropPct: "Expected Summer Milk Drop",
+    kpiExcess: "Extra Shortfall vs. Normal",
+    kpiExcessSub: "Suggested extra frozen-milk import buffer",
+    kpiEcon: "Raw Milk Value at Risk",
+    kpiPriceSub: "At MOA summer price NT$ 29.28/kg",
+    bottleCompTitle: "Per 100 Expected Summer Bottles",
+    monthlyChartTitle: "Monthly Shortfall Profile (tonnes) — Peak in Jul–Aug",
+    regShareTitle: "Shortfall Share by Contracted Region",
+    mapFarmTitle: "Select Your Farm's Dairy Region",
+    mapFarmHint: "Click any dairy zone on the Taiwan map to apply its local 2 km Summer 2026 heat-load forecast",
+    farmInputTitle: "1. Set Your Herd Size, Current Barn & Target Upgrade",
+    herdLabel: "Milking Cows in Herd",
+    curTierTitle: "① Current Barn & Cooling Setup",
+    tgtTierTitle: "② Planned Upgrade Target",
+    capexLabel: "Estimated Upgrade Cost (NT$/cow)",
+    capexHint: "Auto-filled with indicative cost; edit freely with actual vendor quotes",
+    subsidyLabel: "MOA / Gov. Equipment Subsidy",
+    farmOutTitle: "2. Milk Loss Reduction & Cooling Investment ROI",
+    fkpiMilkSaved: "Milk Saved per Summer",
+    fkpiRevSaved: "Revenue Protected / Summer",
+    fkpiNetCapex: "Net Out-of-Pocket Investment",
+    fkpiPayback: "Est. Payback / 5-Yr Net Gain",
+    beforeLbl: "Before Upgrade (Current)",
+    afterLbl: "After Upgrade (Target)",
+    savedArrowSub: "Milk Yield Recovered",
+    tierChartTitle: "Comparison Across 4 Housing & Cooling Tiers (Live Fig. 4 for Your Herd)",
+    footerNote: "Based on TCCIP TReADv2 (2 km hourly, 2015–2024) × Copernicus C3S ECMWF SEAS5.1 (Apr 1, 2026, 51 members) × Ke et al. (2026) localized model (THIthr=70, k=0.0200, NT$ 29.28/kg) × MOA 2025 cow counts. Tier multipliers (+35%, 0%, −35%, −65%) are literature-based sensitivity estimates and exclude added fertility & milk-quality co-benefits.",
+    months: ["Jun", "Jul", "Aug", "Sep"],
+  }
+};
+
+const ORDER = ["fuxing", "lunbei", "liuying", "wandan"];
+
+let state = {
+  lang: "zh",
+  mode: "company",
+  scenario: "mean", // 'p10' | 'mean' | 'p90'
+  contracts: {
+    fuxing:  { active: true, farms: 7, cowsPerFarm: 138 },
+    lunbei:  { active: true, farms: 4, cowsPerFarm: 93  },
+    liuying: { active: true, farms: 5, cowsPerFarm: 103 },
+    wandan:  { active: true, farms: 4, cowsPerFarm: 96  },
+  },
+  farmer: {
+    region: "liuying",
+    cows: 150,
+    curTier: 1,
+    tgtTier: 2,
+    capexPerCow: 15000,
+    subsidyPct: 30
+  }
+};
+
+function t(key) { return I18N[state.lang][key] || key; }
+function regName(k) { return state.lang === "zh" ? APP_DATA.regions[k].zh : APP_DATA.regions[k].en; }
+function regShort(k) { return state.lang === "zh" ? APP_DATA.regions[k].zh : APP_DATA.regions[k].short_en; }
+function getLossPerCow(k, scen) {
+  const r = APP_DATA.regions[k];
+  if (scen === "p10") return r.proj_p10_kg;
+  if (scen === "p90") return r.proj_p90_kg;
+  return r.proj_mean_kg;
+}
+
+function renderMilkBottleSVG(svgId, lossPct, accentColor) {
+  const svg = document.getElementById(svgId);
+  const clampedLoss = Math.max(0, Math.min(45, lossPct));
+  const keepPct = 100 - clampedLoss;
+  // Bottle interior y goes from y=44 (top of milk) to y=156 (bottom), height = 112
+  const topY = 44, botY = 156, H = botY - topY;
+  const lostH = H * (clampedLoss / 100);
+  const keepY = topY + lostH;
+  const keepH = botY - keepY;
+  const clipId = svgId + "_clip";
+
+  svg.innerHTML = `
+    <defs>
+      <clipPath id="${clipId}">
+        <path d="M 42,16 L 78,16 L 78,34 L 94,52 Q 98,58 98,66 L 98,148 Q 98,158 88,158 L 32,158 Q 22,158 22,148 L 22,66 Q 22,58 26,52 L 42,34 Z" />
+      </clipPath>
+    </defs>
+    <!-- Lost milk zone (coral/amber striped) -->
+    <g clip-path="url(#${clipId})">
+      <rect x="20" y="${topY}" width="80" height="${lostH}" fill="${accentColor}" opacity="0.24" />
+      <line x1="20" y1="${keepY}" x2="100" y2="${keepY}" stroke="${accentColor}" stroke-width="2" stroke-dasharray="4,3" />
+      <!-- Retained creamy milk -->
+      <rect x="20" y="${keepY}" width="80" height="${keepH + 4}" fill="#FFFDF7" />
+      <rect x="20" y="${keepY}" width="80" height="8" fill="#EEF4F0" opacity="0.7" />
+    </g>
+    <!-- Bottle outline -->
+    <path d="M 42,16 L 78,16 L 78,34 L 94,52 Q 98,58 98,66 L 98,148 Q 98,158 88,158 L 32,158 Q 22,158 22,148 L 22,66 Q 22,58 26,52 L 42,34 Z"
+          fill="none" stroke="#2D4A3B" stroke-width="2.6" stroke-linejoin="round" />
+    <!-- Bottle cap -->
+    <rect x="38" y="8" width="44" height="10" rx="3" fill="#2D4A3B" />
+    <!-- Labels inside bottle -->
+    <text x="60" y="${Math.max(topY + 12, topY + lostH / 2 + 3)}" text-anchor="middle" font-size="11" font-weight="800" fill="#B5384B">−${clampedLoss.toFixed(1)}%</text>
+    <text x="60" y="${keepY + Math.min(46, keepH / 2 + 5)}" text-anchor="middle" font-size="13" font-weight="900" fill="#1B3B2B">${keepPct.toFixed(1)}%</text>
+    <text x="60" y="${keepY + Math.min(62, keepH / 2 + 20)}" text-anchor="middle" font-size="8.5" font-weight="700" fill="#5A6B62">${state.lang === "zh" ? "保留乳量" : "Retained"}</text>
+  `;
+}
+
+function renderTaiwanMap(svgId, mode) {
+  const svg = document.getElementById(svgId);
+  let html = `
+    <path d="${APP_DATA.taiwan_path}" fill="#E4ECE6" stroke="#8CA396" stroke-width="1.6" stroke-linejoin="round" />
+  `;
+
+  // County polygons
+  for (const k of ORDER) {
+    const r = APP_DATA.regions[k];
+    const isSel = mode === "company" ? state.contracts[k].active : state.farmer.region === k;
+    const fillOp = isSel ? 0.72 : 0.22;
+    const sw = isSel ? 1.8 : 0.9;
+    html += `<path class="county-shape" d="${r.county_path}" fill="${r.color}" fill-opacity="${fillOp}" stroke="${isSel ? '#17231D' : '#6A7B71'}" stroke-width="${sw}" onclick="onMapClick('${mode}','${k}')" />`;
+  }
+
+  // Pins, proportional bubbles & right-side callout tags
+  for (const k of ORDER) {
+    const r = APP_DATA.regions[k];
+    const [px, py] = r.pin;
+    const isSel = mode === "company" ? state.contracts[k].active : state.farmer.region === k;
+    const lossKg = mode === "company"
+      ? getLossPerCow(k, state.scenario)
+      : r.proj_mean_kg * TIERS[state.farmer.curTier].mult;
+    const dropPct = (lossKg / r.summer_pot_kg_cow) * 100;
+
+    let bubbleR = 7;
+    if (mode === "company") {
+      const cows = state.contracts[k].active ? (state.contracts[k].farms * state.contracts[k].cowsPerFarm) : 0;
+      bubbleR = cows > 0 ? Math.max(8, Math.min(26, 6 + Math.sqrt(cows) * 0.16)) : 5;
+    } else {
+      bubbleR = isSel ? 16 : 7;
+    }
+
+    const tagBg = isSel ? "#FFFFFF" : "#F5F7F5";
+    const tagStroke = isSel ? r.color : "#CCD6D0";
+    const tagOp = isSel ? 1.0 : 0.65;
+
+    html += `
+      <g class="pin-group" onclick="onMapClick('${mode}','${k}')">
+        <line x1="${px}" y1="${py}" x2="${r.lx - 4}" y2="${r.ly}" stroke="${r.color}" stroke-width="${isSel ? 1.8 : 1.0}" stroke-dasharray="${isSel ? '' : '3,2'}" opacity="${tagOp}" />
+        ${isSel ? `<circle cx="${px}" cy="${py}" r="${bubbleR}" fill="${r.color}" fill-opacity="0.28" stroke="${r.color}" stroke-width="1.5" />` : ""}
+        <circle class="pin-dot" cx="${px}" cy="${py}" r="${isSel ? 6.2 : 4.8}" fill="${r.color}" stroke="#FFFFFF" stroke-width="1.8" />
+        <g opacity="${tagOp}">
+          <rect x="${r.lx - 4}" y="${r.ly - 22}" width="144" height="44" rx="9" fill="${tagBg}" stroke="${tagStroke}" stroke-width="${isSel ? 2.0 : 1.1}" />
+          <circle cx="${r.lx + 7}" cy="${r.ly - 8}" r="4.2" fill="${r.color}" />
+          <text x="${r.lx + 16}" y="${r.ly - 4}" font-size="11.2" font-weight="800" fill="#17231D">${regShort(k)}</text>
+          <text x="${r.lx + 5}" y="${r.ly + 13}" font-size="11.2" font-weight="900" fill="#B5384B">🥛 −${dropPct.toFixed(1)}%</text>
+          <text x="${r.lx + 76}" y="${r.ly + 13}" font-size="9.5" font-weight="700" fill="#5A6B62">(${Math.round(lossKg)} kg)</text>
+        </g>
+      </g>
+    `;
+  }
+  svg.innerHTML = html;
+}
+
+function onMapClick(mode, k) {
+  if (mode === "company") {
+    state.contracts[k].active = !state.contracts[k].active;
+    renderCompanyInputs();
+    updateCompany();
+  } else {
+    state.farmer.region = k;
+    updateFarmer();
+  }
+}
+
+/* ==================== MODE 1: COMPANY LOGIC ==================== */
+function renderCompanyInputs() {
+  const tbody = document.getElementById("companyInputBody");
+  let html = "";
+  for (const k of ORDER) {
+    const r = APP_DATA.regions[k];
+    const c = state.contracts[k];
+    const totalCows = c.active ? c.farms * c.cowsPerFarm : 0;
+    const lossKg = getLossPerCow(k, state.scenario);
+    const dropPct = (lossKg / r.summer_pot_kg_cow) * 100;
+    html += `
+      <tr style="opacity:${c.active ? 1 : 0.45};">
+        <td><input type="checkbox" class="chk-box" ${c.active ? "checked" : ""} onchange="toggleContract('${k}', this.checked)" /></td>
+        <td>
+          <span class="region-tag">
+            <span class="color-dot" style="background:${r.color};"></span>
+            <span>${regName(k)}</span>
+          </span>
+        </td>
+        <td><input type="number" class="num-input" min="0" max="300" value="${c.farms}" oninput="setContractField('${k}','farms',this.value)" ${c.active ? "" : "disabled"} /></td>
+        <td><input type="number" class="num-input" min="0" max="1000" value="${c.cowsPerFarm}" oninput="setContractField('${k}','cowsPerFarm',this.value)" ${c.active ? "" : "disabled"} /></td>
+        <td style="font-weight:800;color:${r.color};">${totalCows.toLocaleString()}</td>
+        <td style="font-weight:800;color:#B5384B;">−${dropPct.toFixed(1)}% <span style="font-weight:600;color:var(--muted);font-size:0.76rem;">(${lossKg.toFixed(0)} kg)</span></td>
+      </tr>
+    `;
+  }
+  tbody.innerHTML = html;
+}
+
+function toggleContract(k, val) {
+  state.contracts[k].active = val;
+  renderCompanyInputs();
+  updateCompany();
+}
+function setContractField(k, field, val) {
+  delete state.contracts[k].exactCows;
+  state.contracts[k][field] = Math.max(0, parseInt(val, 10) || 0);
+  renderCompanyInputs();
+  updateCompany();
+}
+function setScenario(s) {
+  state.scenario = s;
+  ["p10", "mean", "p90"].forEach(id => {
+    document.getElementById("scen" + id.charAt(0).toUpperCase() + id.slice(1)).classList.toggle("active", id === s);
+  });
+  renderCompanyInputs();
+  updateCompany();
+}
+function applyCompanyPreset(type) {
+  if (type === "big") {
+    state.contracts = {
+      fuxing:  { active: true, farms: 7, cowsPerFarm: 138 },
+      lunbei:  { active: true, farms: 4, cowsPerFarm: 93  },
+      liuying: { active: true, farms: 5, cowsPerFarm: 103 },
+      wandan:  { active: true, farms: 4, cowsPerFarm: 96  },
+    };
+  } else if (type === "mid") {
+    state.contracts = {
+      fuxing:  { active: true,  farms: 5, cowsPerFarm: 130 },
+      lunbei:  { active: false, farms: 0, cowsPerFarm: 93  },
+      liuying: { active: true,  farms: 5, cowsPerFarm: 110 },
+      wandan:  { active: false, farms: 0, cowsPerFarm: 96  },
+    };
+  } else if (type === "all") {
+    state.contracts = {
+      fuxing:  { active: true, farms: 106, cowsPerFarm: Math.round(14666 / 106) },
+      lunbei:  { active: true, farms: 72,  cowsPerFarm: Math.round(6683 / 72)  },
+      liuying: { active: true, farms: 94,  cowsPerFarm: Math.round(9697 / 94)  },
+      wandan:  { active: true, farms: 104, cowsPerFarm: Math.round(9995 / 104) },
+    };
+    // Exact MOA totals override
+    state.contracts.fuxing.exactCows = 14666;
+    state.contracts.lunbei.exactCows = 6683;
+    state.contracts.liuying.exactCows = 9697;
+    state.contracts.wandan.exactCows = 9995;
+  }
+  if (type !== "all") {
+    ORDER.forEach(k => delete state.contracts[k].exactCows);
+  }
+  renderCompanyInputs();
+  updateCompany();
+}
+
+function updateCompany() {
+  let totFarms = 0, totCows = 0, totPotKg = 0;
+  let totLossKg = 0, totP10Kg = 0, totP90Kg = 0, totBaseKg = 0;
+  let monthTonnes = [0, 0, 0, 0];
+  let regLoss = {};
+
+  for (const k of ORDER) {
+    const r = APP_DATA.regions[k];
+    const c = state.contracts[k];
+    const cows = c.active ? (c.exactCows || (c.farms * c.cowsPerFarm)) : 0;
+    const farms = c.active ? c.farms : 0;
+    totFarms += farms;
+    totCows += cows;
+    totPotKg += cows * r.summer_pot_kg_cow;
+
+    const lScen = getLossPerCow(k, state.scenario) * cows;
+    totLossKg += lScen;
+    totP10Kg += r.proj_p10_kg * cows;
+    totP90Kg += r.proj_p90_kg * cows;
+    totBaseKg += r.base_loss_kg * cows;
+    regLoss[k] = lScen / 1000.0;
+
+    for (let mi = 0; mi < 4; mi++) {
+      monthTonnes[mi] += (lScen * r.monthly_shares[mi]) / 1000.0;
+    }
+  }
+
+  const totTonnes = totLossKg / 1000.0;
+  const p10T = totP10Kg / 1000.0;
+  const p90T = totP90Kg / 1000.0;
+  const excessT = (totLossKg - totBaseKg) / 1000.0;
+  const dropPct = totPotKg > 0 ? (totLossKg / totPotKg) * 100.0 : 0;
+  const econM = (totLossKg * APP_DATA.milk_price) / 1e6;
+  const avgLossCow = totCows > 0 ? totLossKg / totCows : 0;
+
+  document.getElementById("compSummaryBadge").textContent =
+    state.lang === "zh"
+      ? `${totFarms.toLocaleString()} 場 ｜ ${totCows.toLocaleString()} 頭泌乳牛`
+      : `${totFarms.toLocaleString()} farms | ${totCows.toLocaleString()} cows`;
+
+  document.getElementById("cKpiTonnes").textContent =
+    totTonnes >= 100 ? `${Math.round(totTonnes).toLocaleString()} t` : `${totTonnes.toFixed(1)} t`;
+  document.getElementById("cKpiRange").textContent =
+    `P10–P90: ${Math.round(p10T).toLocaleString()}–${Math.round(p90T).toLocaleString()} t`;
+
+  document.getElementById("cKpiPct").textContent = `−${dropPct.toFixed(1)}%`;
+  document.getElementById("cKpiPerCow").textContent =
+    state.lang === "zh"
+      ? `平均每頭少產 ${avgLossCow.toFixed(0)} kg（${(avgLossCow / 122).toFixed(2)} kg/日）`
+      : `Avg. ${avgLossCow.toFixed(0)} kg/cow (${(avgLossCow / 122).toFixed(2)} kg/day)`;
+
+  document.getElementById("cKpiExcess").textContent =
+    `${excessT >= 0 ? "+" : ""}${excessT.toFixed(1)} t`;
+
+  document.getElementById("cKpiEcon").textContent =
+    state.lang === "zh"
+      ? (econM >= 100 ? `NT$ ${(econM / 100).toFixed(2)} 億` : `NT$ ${econM.toFixed(1)} 百萬`)
+      : `NT$ ${econM.toFixed(1)}M`;
+
+  // Bottle visual
+  renderMilkBottleSVG("compBottleSvg", dropPct, "#CC6677");
+  document.getElementById("cBottlePct").textContent = `−${dropPct.toFixed(1)}%`;
+  const lostOutOf10 = Math.round(dropPct / 10);
+  document.getElementById("cBottleText").textContent =
+    state.lang === "zh"
+      ? `約每 100 瓶減少 ${dropPct.toFixed(1)} 瓶（相當於 ${Math.round(totTonnes * 1000 / 0.936).toLocaleString()} 瓶 936ml 家庭號鮮乳）`
+      : `~${dropPct.toFixed(1)} bottles lost per 100 (~${Math.round(totTonnes * 1000 / 0.936).toLocaleString()} 936ml cartons)`;
+
+  let stripHtml = "";
+  for (let i = 0; i < 10; i++) {
+    stripHtml += `<span class="mini-drop-icon ${i >= (10 - Math.max(1, lostOutOf10)) && totCows > 0 ? 'lost' : ''}">🥛</span>`;
+  }
+  document.getElementById("cBottleStrip").innerHTML = stripHtml;
+
+  // Monthly bars
+  const maxM = Math.max(...monthTonnes, 0.1);
+  const mLabels = I18N[state.lang].months;
+  let mHtml = "";
+  monthTonnes.forEach((v, idx) => {
+    const hPct = Math.max(5, (v / maxM) * 100);
+    const isPeak = (idx === 1 || idx === 2);
+    mHtml += `
+      <div class="m-col">
+        <div class="m-bar-val">${v >= 100 ? Math.round(v).toLocaleString() : v.toFixed(1)}</div>
+        <div class="m-bar ${isPeak ? 'peak' : ''}" style="height:${hPct}%;"></div>
+        <div class="m-lbl">${mLabels[idx]}</div>
+      </div>
+    `;
+  });
+  document.getElementById("compMonthBars").innerHTML = mHtml;
+
+  // Regional contribution bars
+  let rHtml = "";
+  for (const k of ORDER) {
+    const r = APP_DATA.regions[k];
+    const v = regLoss[k];
+    const share = totTonnes > 0 ? (v / totTonnes) * 100 : 0;
+    rHtml += `
+      <div class="hbar-row">
+        <div class="hbar-head">
+          <span><span class="color-dot" style="background:${r.color};margin-right:6px;"></span>${regName(k)}</span>
+          <span>${v >= 100 ? Math.round(v).toLocaleString() : v.toFixed(1)} t (${share.toFixed(1)}%)</span>
+        </div>
+        <div class="hbar-track">
+          <div class="hbar-fill" style="width:${share}%;background:${r.color};"></div>
+        </div>
+      </div>
+    `;
+  }
+  document.getElementById("compRegionBars").innerHTML = rHtml;
+
+  // Plain-language decision callout
+  const julAugT = monthTonnes[1] + monthTonnes[2];
+  document.getElementById("compActionTip").innerHTML = state.lang === "zh"
+    ? `<strong>📦 採購決策白話解讀：</strong> 依據您目前契作的 <strong>${totCows.toLocaleString()} 頭</strong>乳牛，2026 年 6–9 月預估總減產 <strong>${totTonnes.toFixed(1)} 公噸</strong>（其中 <strong>${julAugT.toFixed(1)} 公噸集中在 7–8 月</strong>）。建議於春季 4–5 月提前鎖定紐西蘭／進口冷凍乳安全庫存，至少為較常態多出的 <strong>${excessT >= 0 ? "+" : ""}${excessT.toFixed(1)} 公噸</strong>（嚴峻情境 P90 可達 <strong>+${((totP90Kg - totBaseKg)/1000).toFixed(1)} 公噸</strong>）預留採購彈性。`
+    : `<strong>📦 Procurement Takeaway:</strong> Across your <strong>${totCows.toLocaleString()} contracted cows</strong>, total Summer 2026 shortfall is projected at <strong>${totTonnes.toFixed(1)} tonnes</strong> (<strong>${julAugT.toFixed(1)} t peaking in Jul–Aug</strong>). Secure spring import contracts early to buffer the <strong>${excessT >= 0 ? "+" : ""}${excessT.toFixed(1)} t</strong> extra shortfall above normal (up to <strong>+${((totP90Kg - totBaseKg)/1000).toFixed(1)} t</strong> under P90 severe heat).`;
+
+  renderTaiwanMap("mapCompany", "company");
+}
+
+/* ==================== MODE 2: DAIRY FARMER LOGIC ==================== */
+function renderFarmerTiers() {
+  const curEl = document.getElementById("curTierList");
+  const tgtEl = document.getElementById("tgtTierList");
+  let cHtml = "", tHtml = "";
+  for (const tier of TIERS) {
+    const nm = state.lang === "zh" ? tier.zhName : tier.enName;
+    const desc = state.lang === "zh" ? tier.zhDesc : tier.enDesc;
+    const pctStr = tier.mult === 1 ? "0%" : (tier.mult > 1 ? `+${Math.round((tier.mult-1)*100)}%` : `${Math.round((tier.mult-1)*100)}%`);
+    cHtml += `
+      <div class="tier-option ${state.farmer.curTier === tier.id ? 'selected-cur' : ''}" style="margin-bottom:8px;" onclick="selectFarmerTier('cur', ${tier.id})">
+        <div class="tier-name">${nm}</div>
+        <div class="tier-desc">${desc}</div>
+      </div>
+    `;
+    tHtml += `
+      <div class="tier-option ${state.farmer.tgtTier === tier.id ? 'selected-tgt' : ''}" style="margin-bottom:8px;" onclick="selectFarmerTier('tgt', ${tier.id})">
+        <div class="tier-name">${nm}</div>
+        <div class="tier-desc">${desc}</div>
+      </div>
+    `;
+  }
+  curEl.innerHTML = cHtml;
+  tgtEl.innerHTML = tHtml;
+}
+
+function selectFarmerTier(which, id) {
+  if (which === "cur") {
+    state.farmer.curTier = id;
+    if (state.farmer.tgtTier < id) state.farmer.tgtTier = id;
+  } else {
+    state.farmer.tgtTier = id;
+  }
+  // Suggest realistic incremental CapEx per cow
+  const diffCapex = Math.max(0, TIERS[state.farmer.tgtTier].defaultCapexPerCow - TIERS[state.farmer.curTier].defaultCapexPerCow);
+  document.getElementById("farmCapexPerCow").value = diffCapex;
+  renderFarmerTiers();
+  updateFarmer();
+}
+
+function syncFarmCows(val) {
+  const v = Math.max(10, Math.min(2000, parseInt(val, 10) || 10));
+  state.farmer.cows = v;
+  document.getElementById("farmCowsNum").value = v;
+  document.getElementById("farmCowsRange").value = Math.min(800, v);
+  updateFarmer();
+}
+
+function updateFarmer() {
+  const r = APP_DATA.regions[state.farmer.region];
+  const cows = state.farmer.cows;
+  const curT = TIERS[state.farmer.curTier];
+  const tgtT = TIERS[state.farmer.tgtTier];
+  const capexPerCow = Math.max(0, parseFloat(document.getElementById("farmCapexPerCow").value) || 0);
+  const subsidyPct = parseInt(document.getElementById("farmSubsidy").value, 10) || 0;
+  document.getElementById("subsidyPctLabel").textContent = `${subsidyPct}%`;
+  document.getElementById("farmSelectedBadge").textContent = regName(state.farmer.region);
+
+  const curLossCow = r.proj_mean_kg * curT.mult;
+  const tgtLossCow = r.proj_mean_kg * tgtT.mult;
+  const savedKgCow = Math.max(0, curLossCow - tgtLossCow);
+  const savedKgTotal = savedKgCow * cows;
+  const savedTonnes = savedKgTotal / 1000.0;
+  const savedRevCow = savedKgCow * APP_DATA.milk_price;
+  const savedRevTotal = savedKgTotal * APP_DATA.milk_price;
+
+  const grossCapex = capexPerCow * cows;
+  const netCapex = grossCapex * (1 - subsidyPct / 100.0);
+  const payback = savedRevTotal > 0 ? netCapex / savedRevTotal : Infinity;
+  const net5y = savedRevTotal * 5 - netCapex;
+
+  const curDropPct = (curLossCow / r.summer_pot_kg_cow) * 100.0;
+  const tgtDropPct = (tgtLossCow / r.summer_pot_kg_cow) * 100.0;
+  const recoveredPct = Math.max(0, curDropPct - tgtDropPct);
+
+  // Local climate box under map
+  document.getElementById("farmLocalClimateBox").innerHTML = state.lang === "zh"
+    ? `<strong>🌡️ ${r.zh} 2026 夏季氣候背景：</strong><br>中重度悶熱時數（THI ≥ 78）約 <strong>${r.h78_proj.toLocaleString()} 小時</strong>｜嚴重日數（THImax &gt; 80）達 <strong>${r.days_gt80} 天 / 122 天</strong>｜現行商業場單頭基準減產 <strong>${r.proj_mean_kg.toFixed(0)} kg/頭</strong>（偏高風險機率 ${r.prob_higher_loss}%）。`
+    : `<strong>🌡️ ${r.en} Summer 2026 Climate Profile:</strong><br>Moderate-to-severe heat (THI ≥ 78): <strong>${r.h78_proj.toLocaleString()} hr</strong> | Severe days (THImax &gt; 80): <strong>${r.days_gt80} / 122 days</strong> | Commercial baseline loss: <strong>${r.proj_mean_kg.toFixed(0)} kg/cow</strong> (P(Higher) = ${r.prob_higher_loss}%).`;
+
+  // KPI cards
+  document.getElementById("farmRoiBadge").textContent =
+    state.lang === "zh" ? `${cows} 頭泌乳牛｜${r.zh}` : `${cows} cows | ${r.short_en}`;
+
+  document.getElementById("fKpiMilkSaved").textContent = `${savedTonnes.toFixed(1)} t`;
+  document.getElementById("fKpiMilkSavedCow").textContent =
+    state.lang === "zh" ? `每頭救回 ${savedKgCow.toFixed(0)} kg / 夏` : `${savedKgCow.toFixed(0)} kg/cow saved`;
+
+  document.getElementById("fKpiRevSaved").textContent =
+    state.lang === "zh"
+      ? `NT$ ${(savedRevTotal / 1e4).toFixed(1)} 萬`
+      : `NT$ ${(savedRevTotal / 1e6).toFixed(2)}M`;
+  document.getElementById("fKpiRevSavedCow").textContent =
+    `NT$ ${Math.round(savedRevCow).toLocaleString()} / cow`;
+
+  document.getElementById("fKpiNetCapex").textContent =
+    state.lang === "zh"
+      ? `NT$ ${(netCapex / 1e4).toFixed(1)} 萬`
+      : `NT$ ${(netCapex / 1e6).toFixed(2)}M`;
+  document.getElementById("fKpiGrossCapex").textContent =
+    state.lang === "zh"
+      ? `原價 ${(grossCapex / 1e4).toFixed(1)} 萬（補助 ${subsidyPct}%）`
+      : `Gross NT$ ${(grossCapex / 1e6).toFixed(2)}M (${subsidyPct}% subsidy)`;
+
+  document.getElementById("fKpiPayback").textContent =
+    !isFinite(payback) ? "—" : (state.lang === "zh" ? `${payback.toFixed(1)} 個夏天` : `${payback.toFixed(1)} yrs`);
+  document.getElementById("fKpiNet5y").textContent =
+    !isFinite(payback)
+      ? (state.lang === "zh" ? "請選擇更高階的升級目標" : "Select a higher upgrade tier")
+      : (state.lang === "zh"
+          ? `5年累積淨效益：${net5y >= 0 ? "+" : ""}NT$ ${(net5y / 1e4).toFixed(1)} 萬`
+          : `5-Yr Net Gain: ${net5y >= 0 ? "+" : ""}NT$ ${(net5y / 1e6).toFixed(2)}M`);
+
+  // Dual Bottles
+  renderMilkBottleSVG("farmBottleBefore", curDropPct, "#CC6677");
+  renderMilkBottleSVG("farmBottleAfter", tgtDropPct, "#228833");
+  document.getElementById("fBeforePct").textContent = `−${curDropPct.toFixed(1)}%`;
+  document.getElementById("fBeforeSub").textContent =
+    `${Math.round(curLossCow)} kg/cow (NT$ ${Math.round(curLossCow * APP_DATA.milk_price).toLocaleString()})`;
+  document.getElementById("fAfterPct").textContent = `−${tgtDropPct.toFixed(1)}%`;
+  document.getElementById("fAfterSub").textContent =
+    `${Math.round(tgtLossCow)} kg/cow (NT$ ${Math.round(tgtLossCow * APP_DATA.milk_price).toLocaleString()})`;
+  document.getElementById("fSavedPctTag").textContent =
+    state.lang === "zh" ? `挽回 +${recoveredPct.toFixed(1)}%` : `+${recoveredPct.toFixed(1)}% Saved`;
+
+  // 4-Tier Live Horizontal Comparison Chart (Fig. 4)
+  const maxTierKg = r.proj_mean_kg * 1.35;
+  let barsHtml = "";
+  for (const tier of TIERS) {
+    const tKg = r.proj_mean_kg * tier.mult;
+    const tPct = (tKg / r.summer_pot_kg_cow) * 100.0;
+    const tHerdT = (tKg * cows) / 1000.0;
+    const tHerdRevW = (tKg * cows * APP_DATA.milk_price) / 1e4;
+    const wPct = (tKg / maxTierKg) * 100.0;
+    const nm = state.lang === "zh" ? tier.zhName : tier.enName;
+    const mark = tier.id === state.farmer.curTier
+      ? (state.lang === "zh" ? " 【目前】" : " [Current]")
+      : (tier.id === state.farmer.tgtTier ? (state.lang === "zh" ? " 【目標】" : " [Target]") : "");
+    barsHtml += `
+      <div class="hbar-row">
+        <div class="hbar-head">
+          <span>${nm}<strong style="color:${tier.id === state.farmer.tgtTier ? '#228833' : '#CC6677'};">${mark}</strong></span>
+          <span>−${tPct.toFixed(1)}% ｜ ${Math.round(tKg)} kg/頭 ｜ 全場 ${tHerdT.toFixed(1)} t (NT$ ${tHerdRevW.toFixed(1)}萬)</span>
+        </div>
+        <div class="hbar-track">
+          <div class="hbar-fill" style="width:${wPct}%;background:${tier.color};"></div>
+        </div>
+      </div>
+    `;
+  }
+  document.getElementById("farmerTierBars").innerHTML = barsHtml;
+
+  // Farmer plain-language takeaway
+  document.getElementById("farmerActionTip").innerHTML = !isFinite(payback)
+    ? (state.lang === "zh" ? "💡 請在右側選擇比目前更進階的降溫設備，即可即時試算可救回的生乳產量與回本速度。" : "💡 Choose a higher cooling tier on the right to calculate milk savings and payback period.")
+    : (state.lang === "zh"
+        ? `<strong>🐄 牧場投資效益白話總結：</strong> 在<strong>${r.zh}</strong>飼養 <strong>${cows} 頭</strong>乳牛，升級至「<strong>${tgtT.zhName}</strong>」後，每頭牛夏季產乳減幅可從 <strong>−${curDropPct.toFixed(1)}%</strong> 降至 <strong>−${tgtDropPct.toFixed(1)}%</strong>，全場每個夏天多守住 <strong>${savedTonnes.toFixed(1)} 公噸生乳（約 NT$ ${(savedRevTotal/1e4).toFixed(1)} 萬元）</strong>；搭配 <strong>${subsidyPct}% 政府補助</strong>後，約 <strong>${payback.toFixed(1)} 個夏天即可回本</strong>，5 年淨效益達 <strong>${net5y >= 0 ? "+" : ""}NT$ ${(net5y/1e4).toFixed(1)} 萬元</strong>（尚未計入繁殖率與乳品質提升的額外紅利）！`
+        : `<strong>🐄 Farm ROI Summary:</strong> For <strong>${cows} milking cows</strong> in <strong>${r.en}</strong>, upgrading to <strong>${tgtT.enName}</strong> cuts summer milk drop from <strong>−${curDropPct.toFixed(1)}%</strong> to <strong>−${tgtDropPct.toFixed(1)}%</strong>, saving <strong>${savedTonnes.toFixed(1)} tonnes (~NT$ ${(savedRevTotal/1e6).toFixed(2)}M)</strong> every summer. With a <strong>${subsidyPct}% subsidy</strong>, estimated payback is <strong>${payback.toFixed(1)} summers</strong> (5-year net gain: <strong>${net5y >= 0 ? "+" : ""}NT$ ${(net5y/1e6).toFixed(2)}M</strong>, excluding fertility & milk-quality gains).`);
+
+  renderTaiwanMap("mapFarmer", "farmer");
+}
+
+/* ==================== GLOBAL UI HELPERS ==================== */
+function switchMode(m) {
+  state.mode = m;
+  document.getElementById("tabCompany").classList.toggle("active", m === "company");
+  document.getElementById("tabFarmer").classList.toggle("active", m === "farmer");
+  document.getElementById("panelCompany").classList.toggle("active", m === "company");
+  document.getElementById("panelFarmer").classList.toggle("active", m === "farmer");
+  if (m === "company") updateCompany(); else updateFarmer();
+}
+
+function toggleLang() {
+  state.lang = state.lang === "zh" ? "en" : "zh";
+  applyI18n();
+  renderCompanyInputs();
+  renderFarmerTiers();
+  updateCompany();
+  updateFarmer();
+}
+
+function applyI18n() {
+  document.getElementById("langToggle").textContent = t("langBtn");
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const k = el.getAttribute("data-i18n");
+    if (I18N[state.lang][k]) el.textContent = I18N[state.lang][k];
+  });
+}
+
+// Init (supports #farmer and #en URL hashes for instant demo links)
+if (window.location.hash.includes("en")) state.lang = "en";
+applyI18n();
+renderCompanyInputs();
+renderFarmerTiers();
+updateCompany();
+updateFarmer();
+if (window.location.hash.includes("farmer")) switchMode("farmer");
+</script>
+</body>
+</html>
