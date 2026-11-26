@@ -528,14 +528,14 @@
     <button class="role-tab active" id="tabCompany" onclick="switchMode('company')">
       <div class="role-icon">🥛</div>
       <div>
-        <div class="role-title" data-i18n="tabCompTitle">乳品公司／進口商｜夏季生乳缺口試算器（Fig. 3B）</div>
+        <div class="role-title" data-i18n="tabCompTitle">乳品公司／進口商｜夏季生乳缺口試算器</div>
         <div class="role-sub" data-i18n="tabCompSub">輸入各地區簽約農場數與泌乳牛頭數，即時估算夏季減產公噸數、減少百分比與建議冷凍乳進口緩衝量</div>
       </div>
     </button>
     <button class="role-tab" id="tabFarmer" onclick="switchMode('farmer')">
       <div class="role-icon">🐄</div>
       <div>
-        <div class="role-title" data-i18n="tabFarmTitle">酪農牧場｜降溫設備投資與減損試算器（Fig. 4）</div>
+        <div class="role-title" data-i18n="tabFarmTitle">酪農牧場｜降溫設備投資與減損試算器</div>
         <div class="role-sub" data-i18n="tabFarmSub">點選牧場所在地與飼養頭數，比較升級不同牛舍降溫設施可救回多少牛奶百分比、營收與投資回本年數</div>
       </div>
     </button>
@@ -570,7 +570,7 @@
             <div class="preset-row" style="margin:0;">
               <button class="pill-btn" onclick="applyCompanyPreset('big')" data-i18n="presetBig">大型乳品廠 (20場)</button>
               <button class="pill-btn" onclick="applyCompanyPreset('mid')" data-i18n="presetMid">中南鮮乳品牌 (10場)</button>
-              <button class="pill-btn" onclick="applyCompanyPreset('all')" data-i18n="presetAll">四縣市全區 (Fig. 3B)</button>
+              <button class="pill-btn" onclick="applyCompanyPreset('all')" data-i18n="presetAll">四縣市全區總覽</button>
             </div>
           </div>
 
@@ -774,7 +774,7 @@
 
           <!-- Live 4-Tier Bar Comparison (Fig. 4) -->
           <div class="bar-chart-box">
-            <div class="mini-title" data-i18n="tierChartTitle">四種飼養與降溫設備情境比較（對應 Fig. 4，依您選定地區與頭數即時換算）</div>
+            <div class="mini-title" data-i18n="tierChartTitle">四種飼養與降溫設備情境比較（依您選定地區與頭數即時換算）</div>
             <div id="farmerTierBars"></div>
           </div>
 
@@ -800,8 +800,8 @@ const TIERS = [
   },
   {
     id: 1, mult: 1.00, color: "#DDAA33", defaultCapexPerCow: 6000,
-    zhName: "2. 現行臺灣商業場基準", zhDesc: "風扇＋間歇噴霧（柯美如等 2026 基準 0%）",
-    enName: "2. Taiwan Commercial Baseline", enDesc: "Fans + intermittent spray (Ke et al. 2026, 0%)"
+    zhName: "2. 現行臺灣商業場基準", zhDesc: "風扇＋間歇噴霧（臺灣商業場基準 0%）",
+    enName: "2. Taiwan Commercial Baseline", enDesc: "Fans + intermittent spray (Commercial baseline, 0%)"
   },
   {
     id: 2, mult: 0.65, color: "#66CCEE", defaultCapexPerCow: 18000,
@@ -820,9 +820,9 @@ const I18N = {
     langBtn: "🌐 Switch to English",
     appTitle: "2026 臺灣夏季乳牛熱緊迫與生乳供應風險互動試算器",
     appSubtitle: "將 2 km TCCIP TReADv2 × Copernicus C3S ECMWF 季節預報轉譯為乳品備貨缺口與牧場降溫投資效益",
-    tabCompTitle: "乳品公司／進口商｜夏季生乳缺口試算器（Fig. 3B）",
+    tabCompTitle: "乳品公司／進口商｜夏季生乳缺口試算器",
     tabCompSub: "輸入各地區簽約農場數與泌乳牛頭數，即時估算夏季減產公噸數、減少百分比與建議冷凍乳進口緩衝量",
-    tabFarmTitle: "酪農牧場｜降溫設備投資與減損試算器（Fig. 4）",
+    tabFarmTitle: "酪農牧場｜降溫設備投資與減損試算器",
     tabFarmSub: "點選牧場所在地與飼養頭數，比較升級不同牛舍降溫設施可救回多少牛奶百分比、營收與投資回本年數",
     mapCompTitle: "臺灣四大酪農區熱緊迫地圖",
     mapClickBadge: "點擊地圖切換納入",
@@ -830,7 +830,7 @@ const I18N = {
     compInputTitle: "1. 設定您的夏季契作牧場與氣候情境",
     presetBig: "大型乳品廠範例 (20場)",
     presetMid: "中南鮮乳品牌 (10場)",
-    presetAll: "四縣市全區總覽 (Fig. 3B)",
+    presetAll: "四縣市全區總覽",
     scenLabel: "2026 氣候風險情境：",
     scenP10: "P10 較溫和",
     scenMean: "預估均值 (Mean)",
@@ -863,7 +863,7 @@ const I18N = {
     beforeLbl: "升級前（現況）",
     afterLbl: "升級後（目標設備）",
     savedArrowSub: "夏季產乳回升",
-    tierChartTitle: "四種飼養與降溫設備情境比較（對應 Fig. 4，依選定地區與頭數即時換算）",
+    tierChartTitle: "四種飼養與降溫設備情境比較（依選定地區與頭數即時換算）",
     footerNote: "資料與模型基礎：TCCIP TReADv2（2 km 逐時，2015–2024）× Copernicus C3S ECMWF SEAS5.1（2026 年 4 月 1 日起報，51 成員）× 柯美如等（2026）在地化乳損模型（THIthr = 70, k = 0.0200, 夏期乳價 NT$ 29.28/kg）× 農業部 114 年產乳牛統計（UnitId=278）。牧場設備減損倍率為基於文獻之情境敏感度估算，尚未計入繁殖受胎率與乳品質改善之額外隱性收益。",
     months: ["6月", "7月", "8月", "9月"],
   },
@@ -871,9 +871,9 @@ const I18N = {
     langBtn: "🌐 切換為繁體中文",
     appTitle: "Taiwan Summer 2026 Dairy Heat-Stress & Milk Risk Simulator",
     appSubtitle: "Translating 2 km TCCIP TReADv2 × Copernicus C3S ECMWF seasonal forecasts into milk shortfalls & cooling ROI",
-    tabCompTitle: "For Dairy Companies & Importers | Summer Shortfall Estimator (Fig. 3B)",
+    tabCompTitle: "For Dairy Companies & Importers | Summer Shortfall Estimator",
     tabCompSub: "Enter contracted farms and cows by region to estimate summer milk shortfall, % drop, and frozen-milk buffer",
-    tabFarmTitle: "For Dairy Farmers | Cooling Upgrade & ROI Calculator (Fig. 4)",
+    tabFarmTitle: "For Dairy Farmers | Cooling Upgrade & ROI Calculator",
     tabFarmSub: "Pick your region and herd size to compare how barn cooling upgrades cut summer milk loss and pay back",
     mapCompTitle: "Taiwan's Four Major Dairy Regions",
     mapClickBadge: "Click region to toggle",
@@ -881,7 +881,7 @@ const I18N = {
     compInputTitle: "1. Configure Contracted Farms & Climate Scenario",
     presetBig: "Major Dairy Co. (20 farms)",
     presetMid: "Regional Brand (10 farms)",
-    presetAll: "All 4 Counties (Fig. 3B)",
+    presetAll: "All 4 Counties Total",
     scenLabel: "2026 Forecast Scenario:",
     scenP10: "P10 Mild",
     scenMean: "Expected (Mean)",
@@ -914,7 +914,7 @@ const I18N = {
     beforeLbl: "Before Upgrade (Current)",
     afterLbl: "After Upgrade (Target)",
     savedArrowSub: "Milk Yield Recovered",
-    tierChartTitle: "Comparison Across 4 Housing & Cooling Tiers (Live Fig. 4 for Your Herd)",
+    tierChartTitle: "Comparison Across 4 Housing & Cooling Tiers (Live for Your Herd)",
     footerNote: "Based on TCCIP TReADv2 (2 km hourly, 2015–2024) × Copernicus C3S ECMWF SEAS5.1 (Apr 1, 2026, 51 members) × Ke et al. (2026) localized model (THIthr=70, k=0.0200, NT$ 29.28/kg) × MOA 2025 cow counts. Tier multipliers (+35%, 0%, −35%, −65%) are literature-based sensitivity estimates and exclude added fertility & milk-quality co-benefits.",
     months: ["Jun", "Jul", "Aug", "Sep"],
   }
